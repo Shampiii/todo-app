@@ -46,7 +46,8 @@ const getTodos = (filter = Filters.All) => {
 
 const addTodo = (description) => {
 
-    throw new Error('no implementado...')
+    if (!description) throw new Error('es requerida una descripción');
+    state.todos.push(new Todo(description));
 
 }
 
