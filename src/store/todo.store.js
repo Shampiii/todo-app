@@ -60,7 +60,7 @@ const toggleTodo = (todoId) => {
 
 const deleteTodo = (todoId) => {
 
-    throw new Error('no implementado...')
+
 
 
 }
@@ -88,6 +88,7 @@ const getCurrentFilter = () => {
 
 
 export default {
+    loadStore,
     getTodos,
     addTodo,
     deleteCompleted,
