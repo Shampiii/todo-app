@@ -82,8 +82,7 @@ const setFilter = (newFilter = Filters.All) => {
 
 const getCurrentFilter = () => {
 
-    throw new Error('no implementado...')
-
+    return state.filter;
 
 }
 
