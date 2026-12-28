@@ -9,9 +9,12 @@ const Filters = {
 
 const state = {
     todos: [
-        new Todo('piedras'),
+        new Todo('piedras1'),
         new Todo('piedras2'),
-        new Todo('piedras3')
+        new Todo('piedras3'),
+        new Todo('piedras4'),
+        new Todo('piedras5')
+
     ],
     filter: Filters.All
 }
