@@ -21,6 +21,65 @@ const initStore = () => {
     console.log('Initstore 🌸')
 }
 
+const loadStore = () => {
+    throw new Error('no implementado...')
+}
+
+/**
+ * 
+ * @param {String} description 
+ * @param {String} todoId 
+ * 
+ */
+
+const addTodo = (description) => {
+
+    throw new Error('no implementado...')
+
+}
+
+const toggleTodo = (todoId) => {
+
+    throw new Error('no implementado...')
+
+
+}
+
+const deleteTodo = (todoId) => {
+
+    throw new Error('no implementado...')
+
+
+}
+
+const deleteCompleted = () => {
+
+    throw new Error('no implementado...')
+
+
+}
+
+const setFilter = (newFilter = Filters.All) => {
+
+    throw new Error('no implementado...')
+
+
+}
+
+const getCurrentFilter = () => {
+
+    throw new Error('no implementado...')
+
+
+}
+
+
 export default {
+    addTodo,
+    deleteCompleted,
+    deleteTodo,
+    getCurrentFilter,
     initStore,
+    setFilter,
+    toggleTodo,
 }
