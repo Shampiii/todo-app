@@ -2,7 +2,7 @@
 import { Todo } from '../todos/models/todo.model'
 
 const Filters = {
-    All: 'all',
+    All: 'All',
     Completed: 'Completed',
     Pending: 'Pending'
 }
@@ -25,12 +25,24 @@ const loadStore = () => {
     throw new Error('no implementado...')
 }
 
-/**
- * 
- * @param {String} description 
- * @param {String} todoId 
- * 
- */
+
+const getTodos = (filter = Filters.All) => {
+
+    switch (filter) {
+        case Filters.All:
+            return [...state.todos];
+
+        case Filters.Completed:
+            return state.todos.filter(todo => todo.done === true)
+
+        case Filters.Pending:
+            return state.todos.filter(todo => todo.done === false)
+
+        default:
+            throw new Error(`Option ${filter} is not valid.`)
+    }
+
+}
 
 const addTodo = (description) => {
 
@@ -75,6 +87,7 @@ const getCurrentFilter = () => {
 
 
 export default {
+    getTodos,
     addTodo,
     deleteCompleted,
     deleteTodo,
