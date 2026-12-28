@@ -75,7 +75,7 @@ const deleteCompleted = () => {
 
 const setFilter = (newFilter = Filters.All) => {
 
-    throw new Error('no implementado...')
+    state.filter = newFilter;
 
 
 }
