@@ -1,12 +1,30 @@
 import { Todo } from "../models/todo.model"
 
+/**
+ * 
+ * @param {Todo} todo 
+ */
+
 export const createTodoHTML = (todo) => {
     if (!todo) throw new Error('un TODO object es requerido')
 
-    const html = `<h1>${todo.description}</h1>`
+    const { done, description, id } = todo
 
-    const liElement = document.querySelector('li')
-    liElement.innerHTML = html
+    const html = `
+    <div class="view">
+        <input class="toggle" type="checkbox" ${done ? 'checked' : ''} />
+        <label>${description}</label> 
+        <button class="destroy"></button>
+    </div>
+    <input class="edit" value="Create a TodoMVC template" 
+    `
 
-    return
+    const liElement = document.createElement('li')
+    liElement.innerHTML = html;
+    liElement.setAttribute('data-id', todo.id);
+
+    if (todo.done)
+        liElement.classList.add('completed')
+
+    return liElement
 }
