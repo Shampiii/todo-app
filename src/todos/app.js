@@ -1,11 +1,14 @@
-import todoStore from '../store/todo.store';
+import todoStore, { Filters } from '../store/todo.store';
 import html from './app.html?raw'
-import { renderTodos } from './use-cases/render-todos';
+import { renderPending } from './use-cases';
+import { renderTodos, } from './use-cases/render-todos';
 
 const ElementIDs = {
     ClearCompletedButton: '.clear-completed',
     TodoList: '.todo-list',
     NewTodoInput: '#new-todo-input',
+    TodoFilters: '.filtro',
+    PendingCountLabel: '#pending-count'
 }
 
 /**
@@ -18,6 +21,11 @@ export const App = (elementId) => {
     const displayTodos = () => {
         const todos = todoStore.getTodos(todoStore.getCurrentFilter());
         renderTodos(ElementIDs.TodoList, todos)
+        updatePendingCount()
+    }
+
+    const updatePendingCount = () => {
+        renderPending(ElementIDs.PendingCountLabel)
     }
 
     (() => {
@@ -32,7 +40,8 @@ export const App = (elementId) => {
     //referencias HTML
     const newDescriptionInput = document.querySelector(ElementIDs.NewTodoInput);
     const todoListUl = document.querySelector(ElementIDs.TodoList);
-    const clearCompletedButton = document.querySelector(ElementIDs.clearCompletedButton)
+    const clearCompletedButton = document.querySelector(ElementIDs.ClearCompletedButton)
+    const filtersLIs = document.querySelectorAll(ElementIDs.TodoFilters)
 
 
     //listeners
@@ -67,6 +76,29 @@ export const App = (elementId) => {
     clearCompletedButton.addEventListener('click', () => {
         todoStore.deleteCompleted()
         displayTodos()
+    })
+
+    filtersLIs.forEach(element => {
+
+        element.addEventListener('click', (element) => {
+            filtersLIs.forEach(el => el.classList.remove('selected'))
+            element.target.classList.add('selected')
+
+            switch (element.target.text) {
+                case 'Todos':
+                    todoStore.setFilter(Filters.All)
+                    break
+                case 'Pendientes':
+                    todoStore.setFilter(Filters.Pending)
+                    break
+                case 'Completados':
+                    todoStore.setFilter(Filters.Completed)
+                    break
+            }
+
+            displayTodos()
+        })
+
     })
 
 }

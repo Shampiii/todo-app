@@ -1,7 +1,7 @@
 // Un store (almacén) es un solo lugar donde guardas los datos de tu app y las funciones para consultarlos o cambiarlos
 import { Todo } from '../todos/models/todo.model'
 
-const Filters = {
+export const Filters = {
     All: 'All',
     Completed: 'Completed',
     Pending: 'Pending'
