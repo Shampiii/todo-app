@@ -3,6 +3,7 @@ import html from './app.html?raw'
 import { renderTodos } from './use-cases/render-todos';
 
 const ElementIDs = {
+    ClearCompletedButton: '.clear-completed',
     TodoList: '.todo-list',
     NewTodoInput: '#new-todo-input',
 }
@@ -31,6 +32,7 @@ export const App = (elementId) => {
     //referencias HTML
     const newDescriptionInput = document.querySelector(ElementIDs.NewTodoInput);
     const todoListUl = document.querySelector(ElementIDs.TodoList);
+    const clearCompletedButton = document.querySelector(ElementIDs.clearCompletedButton)
 
 
     //listeners
@@ -60,6 +62,11 @@ export const App = (elementId) => {
         todoStore.deleteTodo(element.getAttribute('data-id'))
         displayTodos()
 
+    })
+
+    clearCompletedButton.addEventListener('click', () => {
+        todoStore.deleteCompleted()
+        displayTodos()
     })
 
 }

@@ -12,8 +12,6 @@ const state = {
         new Todo('Bienvenido/a'),
         new Todo('a mi'),
         new Todo('Todo list'),
-        new Todo('proyect :p'),
-
     ],
     filter: Filters.All
 }
@@ -77,7 +75,7 @@ const toggleTodo = (todoId) => {
 
 const deleteTodo = (todoId) => {
 
-    state.todos = state.todos.filter(todo => todo.id !== todoId)
+    state.todos = state.todos.filter(todo => !todo.done)
     saveStateToLocalStorage()
 
 
