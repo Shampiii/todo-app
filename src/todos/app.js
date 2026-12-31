@@ -35,7 +35,6 @@ export const App = (elementId) => {
 
     //listeners
     newDescriptionInput.addEventListener('keyup', (event) => {
-        console.log(event)
         if (event.keyCode !== 13) return
 
         if (event.target.value.trim().length === 0) return
@@ -48,7 +47,6 @@ export const App = (elementId) => {
     todoListUl.addEventListener('click', (event) => {
 
         const element = event.target.closest('[data-id]')
-        // console.log(element.getAttribute('data-id'))
         todoStore.toggleTodo(element.getAttribute('data-id'))
         displayTodos()
 

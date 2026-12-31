@@ -9,22 +9,30 @@ const Filters = {
 
 const state = {
     todos: [
-        new Todo('piedras1'),
-        new Todo('piedras2'),
-        new Todo('piedras3'),
-        new Todo('piedras4'),
-        new Todo('piedras5')
+        new Todo('Bienvenido/a'),
+        new Todo('a mi'),
+        new Todo('Todo list'),
+        new Todo('proyect :p'),
 
     ],
     filter: Filters.All
 }
 
 const initStore = () => {
+    loadStore();
     console.log('Initstore 🌸')
 }
 
 const loadStore = () => {
-    throw new Error('no implementado...')
+    if (!localStorage.getItem('state')) return
+
+    const { todos = [], filter = Filters.All } = JSON.parse(localStorage.getItem('state'))
+    state.todos = todos
+    state.filter = filter
+}
+
+const saveStateToLocalStorage = () => {
+    localStorage.setItem('state', JSON.stringify(state))
 }
 
 
@@ -50,6 +58,7 @@ const addTodo = (description) => {
 
     if (!description) throw new Error('es requerida una descripción');
     state.todos.push(new Todo(description));
+    saveStateToLocalStorage()
 
 }
 
@@ -62,12 +71,14 @@ const toggleTodo = (todoId) => {
         return todo;
     })
 
+    saveStateToLocalStorage()
 
 }
 
 const deleteTodo = (todoId) => {
 
     state.todos = state.todos.filter(todo => todo.id !== todoId)
+    saveStateToLocalStorage()
 
 
 }
@@ -75,6 +86,7 @@ const deleteTodo = (todoId) => {
 const deleteCompleted = () => {
 
     state.todos = state.todos.filter(todo => todo.done)
+    saveStateToLocalStorage()
 
 
 
@@ -83,6 +95,7 @@ const deleteCompleted = () => {
 const setFilter = (newFilter = Filters.All) => {
 
     state.filter = newFilter;
+    saveStateToLocalStorage()
 
 
 }
